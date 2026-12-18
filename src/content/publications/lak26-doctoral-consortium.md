@@ -13,7 +13,7 @@ keywords:
 links:
   - label: View the poster
     href: /posters/lak26-dc-poster.html
-  - label: Accepted paper at LAK26
+  - label: Companion paper
     href: /research/lak26-beyond-the-grade
 ---
 
