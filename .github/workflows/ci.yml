@@ -1,5 +1,7 @@
-name: CI / Deploy
+name: CI
 
+# Checks only. Cloudflare Pages builds and deploys from git (see docs/DEPLOY.md),
+# and runs the same `npm run ci` as its build command, so a failing check blocks the deploy.
 on:
   pull_request:
   push:
@@ -10,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,29 +25,4 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run format:check
-      - run: npm run check
-      - run: npm test
-      - run: npm run build
-      - run: npm run verify:dist
-      - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main'
-        with:
-          name: dist
-          path: dist
-
-  # Deploys only when every check above passed, and only from main.
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=sonitate --branch=main
+      - run: npm run ci
