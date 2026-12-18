@@ -26,7 +26,7 @@ All content lives in plain files; no component code needs touching.
 | Publications / research pages | `src/content/publications/*.md` → `/research/<file-name>` |
 | Static files (posters, PDFs)  | `public/`                                                 |
 
-Add a new project or publication by copying an existing `.md` file. Fields are validated
+Add a new project or publication by copying a template from `docs/templates/` into `src/content/`. Fields are validated
 (`src/schemas.ts`), so a typo fails `npm run ci` instead of breaking the live site.
 Social/contact links go in `site.json` → `links` (empty by default, so nothing is shown).
 
