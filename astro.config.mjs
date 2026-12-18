@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// User site on GitHub Pages: served from the domain root, so no `base` needed.
+// Served from the domain root on Cloudflare Pages, so no base path is needed.
 export default defineConfig({
-  site: 'https://sonitate.github.io',
+  site: 'https://sonitate.com',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
