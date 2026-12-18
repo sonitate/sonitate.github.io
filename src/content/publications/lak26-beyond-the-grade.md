@@ -1,9 +1,9 @@
 ---
 title: 'Beyond the Grade: A Data-Driven Framework Enhanced by AI for Analyzing Student Competency Profiles'
-type: Conference Paper
+type: Doctoral Consortium Companion Paper
 status: Accepted
-venue: LAK26 — 16th International Conference on Learning Analytics & Knowledge
-location: Norway
+venue: LAK26 — Doctoral Consortium, 16th International Conference on Learning Analytics & Knowledge
+location: Bergen, Norway
 year: 2026
 keywords:
   - Learning Analytics
