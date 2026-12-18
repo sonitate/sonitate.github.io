@@ -1,10 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Row from '../components/Row.astro';
-import { byOrder } from '../lib/sort';
+import { content } from '../lib/content';
 
-const projects = byOrder((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data })));
+const projects = await content.listProjects();
 ---
 
 <BaseLayout title="Experience" description="Research, leadership, teaching and academic work.">

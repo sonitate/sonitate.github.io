@@ -1,16 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Row from '../../components/Row.astro';
+import { content } from '../../lib/content';
+import { renderMarkdown } from '../../lib/markdown';
 
 export async function getStaticPaths() {
-  const pubs = await getCollection('publications');
+  const pubs = await content.listPublications();
   return pubs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { entry } = Astro.props;
-const { data } = entry;
-const { Content } = await render(entry);
+const { entry: data } = Astro.props;
+const html = await renderMarkdown(data.body);
 ---
 
 <BaseLayout title={data.title} description={`${data.type}, ${data.venue}`} type="article">
@@ -25,7 +25,7 @@ const { Content } = await render(entry);
   </div>
 
   <Row label="Abstract" id="abstract">
-    <div class="prose"><Content /></div>
+    <div class="prose" set:html={html} />
     {
       data.keywords.length > 0 && (
         <ul class="chips keywords" aria-label="Keywords">

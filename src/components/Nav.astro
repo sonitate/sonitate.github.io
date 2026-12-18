@@ -1,5 +1,7 @@
 ---
-import { nav, siteConfig } from '../lib/site';
+import { nav } from '../lib/site';
+import { content } from '../lib/content';
+const siteConfig = await content.getSite();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---

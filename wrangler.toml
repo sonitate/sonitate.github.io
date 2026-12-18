@@ -1,0 +1,13 @@
+# Cloudflare Pages configuration (used by `wrangler pages deploy` in CI).
+name = "sonitate"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-18"
+
+# When content moves to a database, bind it here and read it in a new ContentSource
+# (src/lib/content/d1.ts). Create it with:  npx wrangler d1 create sonitate-content
+# then import the data with:  npm run export:content && npx wrangler d1 execute sonitate-content --file=export/seed.sql
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "sonitate-content"
+# database_id = "<id from the create command>"

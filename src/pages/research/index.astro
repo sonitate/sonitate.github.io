@@ -1,13 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Row from '../../components/Row.astro';
 import PublicationItem from '../../components/PublicationItem.astro';
-import { newestFirst } from '../../lib/sort';
+import { content } from '../../lib/content';
 
-const pubs = newestFirst(
-  (await getCollection('publications')).map((e) => ({ id: e.id, ...e.data })),
-);
+const pubs = await content.listPublications();
 ---
 
 <BaseLayout
