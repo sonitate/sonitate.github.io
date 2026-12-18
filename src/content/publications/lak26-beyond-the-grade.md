@@ -1,9 +1,9 @@
 ---
 title: 'Beyond the Grade: A Data-Driven Framework Enhanced by AI for Analyzing Student Competency Profiles'
-type: Doctoral Consortium Poster
+type: Conference Paper
 status: Accepted
-venue: LAK26 — Doctoral Consortium, 16th International Conference on Learning Analytics & Knowledge
-location: Bergen, Norway
+venue: LAK26 — 16th International Conference on Learning Analytics & Knowledge
+location: Norway
 year: 2026
 keywords:
   - Learning Analytics
@@ -22,11 +22,11 @@ method:
   - title: Profile Framework
     description: Building interpretable, multidimensional competency profiles that go beyond traditional grades.
 links:
-  - label: View the poster
-    href: /posters/lak26-dc-poster.html
+  - label: Doctoral Consortium poster
+    href: /research/lak26-doctoral-consortium
 ---
 
-Presented as a poster at the LAK26 Doctoral Consortium. Traditional grading systems often fail to capture the full picture of a student's abilities. This research proposes a **data-driven framework** that moves beyond the grade — leveraging Artificial Intelligence and Learning Analytics to construct rich, multidimensional student competency profiles.
+Traditional grading systems often fail to capture the full picture of a student's abilities. This research proposes a **data-driven framework** that moves beyond the grade — leveraging Artificial Intelligence and Learning Analytics to construct rich, multidimensional student competency profiles.
 
 By combining AI techniques with learning analytics, the framework is designed to identify patterns in student performance, uncover hidden competencies, and provide educators with actionable insights to personalise learning pathways.
 
