@@ -1,22 +1,24 @@
 ---
 import { nav, siteConfig } from '../lib/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => href === '/research' && path.startsWith('/research');
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="site-nav">
-  <nav class="nav-inner" aria-label="Main">
-    <a href="/" class="nav-logo">{siteConfig.name}</a>
-    <ul class="nav-links">
-      {
-        nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">{siteConfig.name}</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
 </header>

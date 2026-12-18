@@ -46,4 +46,7 @@ export const siteSchema = z.object({
   links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
 });
 
-export const aboutSchema = z.object({ paragraphs: z.array(z.string()).min(1) });
+export const aboutSchema = z.object({
+  question: z.string(),
+  paragraphs: z.array(z.string()).min(1),
+});

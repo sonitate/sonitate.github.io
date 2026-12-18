@@ -1,0 +1,21 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  type: string;
+  status: string;
+  venue: string;
+  year: number;
+}
+const { id, title, type, status, venue, year } = Astro.props;
+---
+
+<article class="pub">
+  <p class="pub-meta">
+    <span class="status">{status}</span>
+    <span>{type}</span>
+    <span>{year}</span>
+  </p>
+  <h3><a href={`/research/${id}`}>{title}</a></h3>
+  <p class="venue">{venue}</p>
+</article>

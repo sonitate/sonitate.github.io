@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Row from '../components/Row.astro';
+import { byOrder } from '../lib/sort';
+
+const projects = byOrder((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data })));
+---
+
+<BaseLayout title="Experience" description="Research, leadership, teaching and academic work.">
+  <div class="wrap page-head">
+    <h1>Experience</h1>
+  </div>
+
+  <Row label="Work and study" id="work">
+    {
+      projects.map((p) => (
+        <article class="entry">
+          <h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+          <span class="tag">{p.badge}</span>
+          <p>{p.summary}</p>
+        </article>
+      ))
+    }
+  </Row>
+</BaseLayout>
