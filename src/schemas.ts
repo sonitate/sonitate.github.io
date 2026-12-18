@@ -55,7 +55,7 @@ export const focusSchema = z.object({
   id: z.string(),
   order: z.number().int(),
   title: z.string(),
-  accent: z.enum(['teal', 'coral', 'gold', 'navy']),
+  accent: z.enum(['teal', 'steel', 'indigo', 'slate']),
   description: z.string(),
   skills: z.array(z.string()).min(1),
   href: z.string().startsWith('/').optional(),
