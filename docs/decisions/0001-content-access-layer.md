@@ -20,7 +20,7 @@ with Markdown bodies as strings. `files.ts` is today's implementation.
 
 1. `npm run export:content` writes `export/content.json` and `export/seed.sql` (one generic
    `content` table: collection, id, JSON data, Markdown body).
-2. Create the D1 database, import `seed.sql` (commands in `wrangler.toml`).
+2. Create the D1 database, import `seed.sql` (commands in `docs/DEPLOY.md`).
 3. Add `src/lib/content/d1.ts` implementing `ContentSource`; change one line in `index.ts`.
 4. Point the `/admin` editor at the new store (or replace it). No page changes.
 

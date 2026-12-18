@@ -1,27 +1,31 @@
 # Deploying to Cloudflare Pages (sonitate.com)
 
-The site is static. GitHub Actions runs the checks, then uploads `dist/` to Cloudflare Pages.
-Nothing is deployed if a check fails.
+The repository is connected to Cloudflare Pages. Every push is built and deployed by Cloudflare:
 
-## One-time setup
+- push to a branch or open a pull request → a **preview** deployment with its own temporary address
+- merge to `main` → **production** at https://sonitate.com
 
-1. **Create the Pages project.** Cloudflare dashboard → Workers & Pages → Create → Pages →
-   _Direct upload_. Name it `sonitate` (must match `--project-name` in `.github/workflows/ci.yml`).
-   Upload any placeholder file; the first real deploy replaces it.
-2. **Create an API token.** My Profile → API Tokens → Create Token → template
-   _Edit Cloudflare Workers_ or a custom token with **Account → Cloudflare Pages → Edit**.
-   Note your **Account ID** (right sidebar of the dashboard home).
-3. **Add GitHub secrets.** Repo → Settings → Secrets and variables → Actions:
-   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never commit these.
-4. **Connect the domain.** Pages project → Custom domains → add `sonitate.com` (and `www.sonitate.com`).
-   If the domain's DNS is on Cloudflare this is automatic. Add a redirect rule from `www` to the
-   apex domain (Rules → Redirect Rules).
-5. **Merge to `main`.** The workflow deploys. Check the Actions tab if it doesn't.
+## Build settings (Cloudflare → Workers & Pages → your project → Settings → Builds)
+
+| Setting                | Value                                                      |
+| ---------------------- | ---------------------------------------------------------- |
+| Production branch      | `main`                                                     |
+| Build command          | `npm run ci`                                               |
+| Build output directory | `dist`                                                     |
+| Node version           | 20 (read from `.nvmrc`; or set variable `NODE_VERSION=20`) |
+
+`npm run ci` runs formatting, type check, tests, the build and the output checks, so **a failing
+check stops the deploy** and the previous version stays live. GitHub Actions runs the same command
+on pull requests for a second opinion.
+
+## Domain
+
+Pages project → Custom domains: `sonitate.com` and `www.sonitate.com`. Add a redirect rule from
+`www` to the apex (Rules → Redirect Rules).
 
 ## Retire the old GitHub Pages site
 
-Repo → Settings → Pages: if Source is still set, switch it off so the old address stops serving the
-previous version. (Optional: keep the `sonitate.github.io` repo name; it no longer matters.)
+Repo → Settings → Pages: switch the source off so `sonitate.github.io` stops serving the old version.
 
 ## Access rule for the editor (recommended)
 
@@ -34,7 +38,19 @@ previous version. (Optional: keep the `sonitate.github.io` repo name; it no long
 
 Free for up to 50 users. Cloudflare then asks for an emailed one-time code before `/admin/` loads.
 
-## Privacy settings worth turning on
+## Later: moving content to a database (Cloudflare D1)
 
-Cloudflare dashboard → Analytics: use the built-in server-side analytics only; do not add Web
-Analytics JavaScript if you want the site to stay script-free.
+See `docs/decisions/0001-content-access-layer.md`. In short: `npm run export:content`, then
+
+```bash
+npx wrangler d1 create sonitate-content
+npx wrangler d1 execute sonitate-content --remote --file=export/seed.sql
+```
+
+bind the database to the Pages project (Settings → Bindings → D1, variable name `DB`), write
+`src/lib/content/d1.ts`, and change one line in `src/lib/content/index.ts`.
+
+## Privacy
+
+Use Cloudflare's built-in server-side analytics only. Do not enable Web Analytics JavaScript if you
+want the site to stay script-free.

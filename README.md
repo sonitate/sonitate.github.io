@@ -48,13 +48,13 @@ move. Details: `docs/decisions/0001-content-access-layer.md`.
 1. Branch from `main` (`content/…`, `feat/…`, `fix/…`).
 2. Make the change, run `npm run ci`.
 3. Open a pull request. CI runs the same checks.
-4. Merge to `main` → GitHub Actions runs the checks and deploys to Cloudflare Pages.
+4. Push → Cloudflare Pages builds a preview. Merge to `main` → production at sonitate.com. The Cloudflare build runs `npm run ci`, so failing checks block the deploy.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`content:`, `feat:`, `fix:`, `docs:`, `chore:`).
 
 ## Deployment
 
-See `docs/DEPLOY.md` for the one-time Cloudflare setup (project, API token, domain, secrets).
+See `docs/DEPLOY.md` for the Cloudflare build settings, domain and editor access rule.
 
 ## Privacy
 
