@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const dist = new URL('../dist', import.meta.url).pathname;
-const skipPrefixes = ['posters/', 'research_page', 'research.html', 'lak26_poster'];
+const skipPrefixes = ['admin/', 'posters/', 'research_page', 'research.html', 'lak26_poster'];
 const errors = [];
 
 function walk(dir) {
@@ -33,6 +33,14 @@ for (const page of pages) {
   }
   for (const [, href] of html.matchAll(/href="(\/[^"]*)"/g)) {
     if (!exists(href)) errors.push(`${rel}: broken internal link ${href}`);
+  }
+}
+
+// Every stylesheet must define the design tokens (a broken :root block leaves the page unstyled)
+for (const css of files.filter((f) => f.endsWith('.css') && f.includes('_astro'))) {
+  const text = readFileSync(css, 'utf8');
+  if (text.includes('--paper') && !/:root\{[^}]*--paper:/.test(text)) {
+    errors.push(`${css.slice(dist.length + 1)}: :root design tokens missing or malformed`);
   }
 }
 

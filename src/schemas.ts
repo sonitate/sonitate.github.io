@@ -7,6 +7,7 @@ export const projectSchema = z.object({
   badge: z.string(),
   summary: z.string(),
   href: z.string().startsWith('/').optional(),
+  links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
 });
 
 export const publicationSchema = z.object({

@@ -17,16 +17,16 @@ const publications = defineCollection({
   schema: publicationSchema,
 });
 const timeline = defineCollection({
-  loader: file('./src/data/timeline.json'),
+  loader: file('./src/data/timeline.json', { parser: (text) => JSON.parse(text).items }),
   schema: timelineSchema,
 });
 const skills = defineCollection({
-  loader: file('./src/data/skills.json'),
+  loader: file('./src/data/skills.json', { parser: (text) => JSON.parse(text).items }),
   schema: skillSchema,
 });
 
 const focus = defineCollection({
-  loader: file('./src/data/focus.json'),
+  loader: file('./src/data/focus.json', { parser: (text) => JSON.parse(text).items }),
   schema: focusSchema,
 });
 

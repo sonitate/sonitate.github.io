@@ -19,6 +19,15 @@ const projects = byOrder((await getCollection('projects')).map((e) => ({ id: e.i
           <h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
           <span class="tag">{p.badge}</span>
           <p>{p.summary}</p>
+          {p.links.length > 0 && (
+            <ul class="entry-links">
+              {p.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </article>
       ))
     }
