@@ -7,82 +7,11 @@ media_folder: public/files
 public_folder: /files
 
 collections:
-  - name: publications
-    label: Publications
-    label_singular: Publication
-    folder: src/content/publications
-    extension: md
-    format: frontmatter
-    create: true
-    slug: '{{slug}}'
-    summary: '{{title}} ({{year}})'
-    fields:
-      - { name: title, label: Title }
-      - {
-          name: type,
-          label: Type,
-          hint: 'e.g. Conference Paper, Journal Article, Doctoral Consortium Poster',
-        }
-      - {
-          name: status,
-          label: Status,
-          widget: select,
-          options: [Accepted, Presented, Published, Under review, In preparation],
-        }
-      - { name: venue, label: Venue }
-      - { name: location, label: Location, required: false }
-      - { name: year, label: Year, widget: number, value_type: int }
-      - { name: keywords, label: Keywords, widget: list, required: false }
-      - name: method
-        label: Method steps
-        widget: list
-        required: false
-        fields:
-          - { name: title, label: Step }
-          - { name: description, label: Description, widget: text }
-      - name: links
-        label: Links (PDF, publisher page, poster)
-        widget: list
-        required: false
-        fields:
-          - { name: label, label: Label }
-          - { name: href, label: URL or path }
-      - { name: body, label: Abstract, widget: markdown }
-
-  - name: projects
-    label: Projects and experience
-    label_singular: Project or role
-    folder: src/content/projects
-    extension: md
-    format: frontmatter
-    create: true
-    slug: '{{slug}}'
-    summary: '{{title}}'
-    fields:
-      - { name: title, label: Title }
-      - {
-          name: order,
-          label: Order,
-          widget: number,
-          value_type: int,
-          hint: 'Position on the Experience page. Must be unique.',
-        }
-      - { name: badge, label: Label, hint: 'e.g. Research, Teaching, Project' }
-      - { name: summary, label: Summary, widget: text }
-      - { name: href, label: Page on this site, required: false, hint: 'Optional, starts with /' }
-      - name: links
-        label: Links (live demo, code)
-        widget: list
-        required: false
-        fields:
-          - { name: label, label: Label, hint: 'e.g. Live demo' }
-          - { name: href, label: URL }
-
-  - name: data
-    label: Site data
+  - name: site
+    label: Site
     files:
-      - name: site
-        label: Site, footer and profile links
+      - name: profile
+        label: Header, email, photo and profile links
         file: src/data/site.json
         fields:
           - { name: name, label: Name }
@@ -90,67 +19,108 @@ collections:
           - { name: tagline, label: Tagline }
           - { name: description, label: Search description, hint: 'Max 200 characters' }
           - { name: footer, label: Footer text }
+          - {
+              name: email,
+              label: Public email,
+              required: false,
+              hint: 'Leave empty to hide. Anything here is public.',
+            }
+          - { name: photo, label: Photo, widget: image, required: false }
           - name: links
-            label: Profile links (Scholar, ORCID, LinkedIn, GitHub)
+            label: Profile links (Google Scholar, ORCID, LinkedIn, GitHub)
             widget: list
             required: false
             fields:
               - { name: label, label: Label }
               - { name: href, label: Full https URL }
       - name: about
-        label: About text
+        label: About
         file: src/data/about.json
         fields:
-          - { name: question, label: Research question (home page headline) }
           - {
               name: paragraphs,
               label: Paragraphs,
               widget: list,
               field: { name: text, label: Paragraph, widget: text },
             }
-      - name: timeline
-        label: Path (timeline)
-        file: src/data/timeline.json
+
+  - name: research
+    label: Research
+    files:
+      - name: research
+        label: Thesis, pipeline and contributions
+        file: src/data/research.json
         fields:
-          - name: items
-            label: Steps
+          - { name: title, label: Thesis title }
+          - { name: titleNote, label: Note under the title, required: false }
+          - { name: summary, label: Summary, widget: text }
+          - name: pipeline
+            label: Pipeline steps (in order)
             widget: list
             fields:
-              - { name: id, label: ID, hint: 'Short unique name, no spaces' }
-              - { name: order, label: Order, widget: number, value_type: int }
-              - { name: title, label: Title }
-              - { name: place, label: Place }
-              - { name: note, label: Note }
-      - name: skills
-        label: Skills (About page)
-        file: src/data/skills.json
-        fields:
-          - name: items
-            label: Groups
+              - { name: label, label: Step }
+              - { name: human, label: Human step (highlighted), widget: boolean, default: false }
+          - name: contributions
+            label: Expected contributions
             widget: list
             fields:
-              - { name: id, label: ID }
-              - { name: order, label: Order, widget: number, value_type: int }
-              - { name: title, label: Title }
-              - { name: icon, label: Icon (emoji) }
-              - { name: items, label: Skills, widget: list }
-      - name: focus
-        label: What I do (home page cards)
-        file: src/data/focus.json
+              - { name: title, label: Contribution }
+              - { name: core, label: Core contribution, widget: boolean, default: false }
+
+  - name: lists
+    label: Projects, publications, affiliations
+    files:
+      - name: projects
+        label: Projects
+        file: src/data/projects.json
         fields:
           - name: items
-            label: Cards
+            label: Projects (drag to reorder)
             widget: list
             fields:
-              - { name: id, label: ID }
-              - { name: order, label: Order, widget: number, value_type: int }
               - { name: title, label: Title }
+              - { name: summary, label: Summary, widget: text }
+              - { name: status, label: Status note, required: false, hint: 'e.g. Demo coming soon' }
+              - name: links
+                label: Links (live demo, code)
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Label }
+                  - { name: href, label: URL }
+      - name: publications
+        label: Publications and presentations
+        file: src/data/publications.json
+        fields:
+          - name: items
+            label: Entries (grouped by year on the page)
+            widget: list
+            fields:
+              - { name: title, label: Title }
+              - { name: type, label: Type, hint: 'e.g. Conference paper, Poster' }
+              - { name: venue, label: Venue }
+              - { name: location, label: Location, required: false }
+              - { name: year, label: Year, widget: number, value_type: int }
               - {
-                  name: accent,
-                  label: Colour,
+                  name: status,
+                  label: Status,
                   widget: select,
-                  options: [teal, steel, indigo, slate],
+                  options: [Submitted, Accepted, Presented, Published, Under review, Upcoming],
                 }
-              - { name: description, label: Description, widget: text }
-              - { name: skills, label: Skills, widget: list }
-              - { name: href, label: Link to page on this site, required: false }
+              - name: links
+                label: Links (PDF, poster, publisher page)
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Label }
+                  - { name: href, label: URL or path }
+      - name: affiliations
+        label: Affiliations
+        file: src/data/affiliations.json
+        fields:
+          - name: items
+            label: Affiliations
+            widget: list
+            fields:
+              - { name: name, label: Name }
+              - { name: detail, label: Full name, required: false }

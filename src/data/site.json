@@ -1,8 +1,10 @@
 {
-  "name": "Sonita",
-  "role": "PhD Researcher · Data Science & AI for Education · France",
-  "tagline": "From Code to Classroom to Research.",
-  "description": "Portfolio of Sonita, PhD researcher in Data Science and AI for Education, formerly Head of Computer Science at CADT, Cambodia.",
-  "footer": "PhD Student · Data Science & AI for Education · France",
+  "name": "Sonita TE",
+  "role": "PhD Candidate, LIUM – Le Mans Université",
+  "tagline": "Learning Analytics · Human-in-the-loop curriculum alignment",
+  "description": "PhD candidate in Learning Analytics at LIUM, Le Mans Université. Human-in-the-loop alignment of course learning outcomes, assessments and competency standards.",
+  "footer": "PhD Candidate · LIUM, Le Mans Université",
+  "email": "",
+  "photo": "",
   "links": []
 }

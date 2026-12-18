@@ -1,24 +1,27 @@
 ---
-import { nav } from '../lib/site';
+import { sections } from '../lib/site';
 import { content } from '../lib/content';
-const siteConfig = await content.getSite();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+
+const site = await content.getSite();
+const hasContact = Boolean(site.email) || site.links.length > 0;
+const items = sections.filter((s) => s.id !== 'contact' || hasContact);
+const path = Astro.url.pathname;
+const prefix = path === '/' ? '' : '/';
 ---
 
 <header class="site-header">
   <div class="wrap">
-    <a href="/" class="brand">{siteConfig.name}</a>
-    <nav class="site-nav" aria-label="Main">
+    <a href="/" class="brand">{site.name}</a>
+    <nav class="site-nav" aria-label="Sections">
       <ul>
         {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
+          items
+            .filter((s) => s.id !== 'affiliations')
+            .map((s) => (
+              <li>
+                <a href={`${prefix}#${s.id}`}>{s.label}</a>
+              </li>
+            ))
         }
       </ul>
     </nav>

@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "name": "LIUM", "detail": "Laboratoire d'Informatique de l'Université du Mans" },
+    { "name": "Le Mans Université", "detail": "" },
+    { "name": "ENSIM", "detail": "École Nationale Supérieure d'Ingénieurs du Mans" },
+    { "name": "CADT", "detail": "Cambodia Academy of Digital Technology" },
+    { "name": "France Excellence", "detail": "" }
+  ]
+}

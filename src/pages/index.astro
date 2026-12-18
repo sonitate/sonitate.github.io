@@ -1,48 +1,158 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Row from '../components/Row.astro';
-import PublicationItem from '../components/PublicationItem.astro';
 import { content } from '../lib/content';
 
-const [site, about, timeline, focus, pubs] = await Promise.all([
+const [site, about, research, projects, pubs, affiliations] = await Promise.all([
   content.getSite(),
   content.getAbout(),
-  content.listTimeline(),
-  content.listFocus(),
+  content.getResearch(),
+  content.listProjects(),
   content.listPublications(),
+  content.listAffiliations(),
 ]);
+
+const years = [...new Set(pubs.map((p) => p.year))];
+const hasContact = Boolean(site.email) || site.links.length > 0;
 ---
 
 <BaseLayout>
   <div class="hero">
-    <div class="wrap row">
-      <div class="margin who">
-        <strong>{site.name}</strong>
-        {site.role}
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="role">{site.role}</p>
+        <p class="tagline">{site.tagline}</p>
+        {
+          hasContact && (
+            <ul class="hero-links">
+              {site.email && (
+                <li>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </li>
+              )}
+              {site.links.map((l) => (
+                <li>
+                  <a href={l.href} rel="me noopener">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
-      <div class="body wide">
-        <h1>{about.question}</h1>
-        <p class="lede">{site.tagline}</p>
-        <p class="links">
-          <a href="#focus">What I do</a>
-          <a href="/research">Read the research</a>
-        </p>
-      </div>
+      {
+        site.photo && (
+          <img
+            class="portrait"
+            src={site.photo}
+            alt={`Portrait of ${site.name}`}
+            width="160"
+            height="200"
+          />
+        )
+      }
     </div>
   </div>
 
-  <Row label="What I do" id="focus" wide>
-    <ul class="focus-grid">
+  <Row label="About" id="about">
+    <div class="prose">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </Row>
+
+  <Row label="Research" id="research" wide>
+    <div class="thesis">
+      <h3>{research.title}</h3>
+      {research.titleNote && <p class="note">{research.titleNote}</p>}
+      <p class="summary">{research.summary}</p>
+    </div>
+
+    <ol class="pipeline" aria-label="Research pipeline">
       {
-        focus.map((f) => (
-          <li class={`focus-card ${f.accent}`}>
-            <h3>{f.href ? <a href={f.href}>{f.title}</a> : f.title}</h3>
-            <p>{f.description}</p>
-            <ul class="chips" aria-label={`${f.title} skills`}>
-              {f.skills.map((s) => (
-                <li>{s}</li>
+        research.pipeline.map((step) => (
+          <li class={step.human ? 'human' : undefined}>{step.label}</li>
+        ))
+      }
+    </ol>
+
+    <h3 class="subhead">Expected contributions</h3>
+    <ol class="contrib">
+      {
+        research.contributions.map((c) => (
+          <li>
+            {c.title}
+            {c.core && <span class="core">Core contribution</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </Row>
+
+  <Row label="Projects" id="projects">
+    <ul class="entries">
+      {
+        projects.map((p) => (
+          <li class="entry">
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            {p.status && <p class="status-note">{p.status}</p>}
+            {p.links.length > 0 && (
+              <ul class="entry-links">
+                {p.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Row>
+
+  <Row label="Publications and presentations" id="publications">
+    {
+      years.map((y) => (
+        <section class="year" aria-label={String(y)}>
+          <h3 class="year-label">{y}</h3>
+          <ul class="entries">
+            {pubs
+              .filter((p) => p.year === y)
+              .map((p) => (
+                <li class="pub">
+                  <p class="pub-meta">
+                    <span class="status">{p.status}</span>
+                    <span>{p.type}</span>
+                  </p>
+                  <h4>{p.title}</h4>
+                  <p class="venue">{[p.venue, p.location].filter(Boolean).join(', ')}</p>
+                  {p.links.length > 0 && (
+                    <ul class="entry-links">
+                      {p.links.map((l) => (
+                        <li>
+                          <a href={l.href}>{l.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
               ))}
-            </ul>
+          </ul>
+        </section>
+      ))
+    }
+  </Row>
+
+  <Row label="Affiliations" id="affiliations">
+    <ul class="affil">
+      {
+        affiliations.map((a) => (
+          <li>
+            <strong>{a.name}</strong>
+            {a.detail && <span>{a.detail}</span>}
           </li>
         ))
       }
@@ -50,27 +160,23 @@ const [site, about, timeline, focus, pubs] = await Promise.all([
   </Row>
 
   {
-    pubs.length > 0 && (
-      <Row label="Latest research" id="research">
-        {pubs.slice(0, 2).map((p) => (
-          <PublicationItem {...p} />
-        ))}
+    hasContact && (
+      <Row label="Contact" id="contact">
+        <ul class="contact">
+          {site.email && (
+            <li>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+          )}
+          {site.links.map((l) => (
+            <li>
+              <a href={l.href} rel="me noopener">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </Row>
     )
   }
-
-  <Row label="Path" id="path">
-    <ol class="timeline">
-      {
-        timeline.map((t) => (
-          <li>
-            <strong>{t.title}</strong>
-            <span>
-              {t.place}, {t.note}
-            </span>
-          </li>
-        ))
-      }
-    </ol>
-  </Row>
 </BaseLayout>

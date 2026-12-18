@@ -1,9 +1,7 @@
 {
-  "question": "How can data science make learning more equitable and effective?",
   "paragraphs": [
-    "I'm Sonita, a PhD student in <strong>Data Science & AI for Education</strong>, passionate about using technology to transform how people learn.",
-    "My path began in Cambodia as a software developer and teaching assistant, which gave me a deep appreciation for both building systems and nurturing students.",
-    "Awarded a scholarship to pursue my Master's degree in France, I returned to Cambodia to take on leadership roles at CADT — first as Program Coordinator, then as Head of the Department of Computer Science. Once again recognised with a scholarship, I am now pursuing my PhD in France.",
-    "Today, my research sits at the intersection of artificial intelligence and education."
+    "I am a PhD candidate in Learning Analytics at LIUM, Le Mans Université, working with ENSIM in France and with CADT in Cambodia, where I previously served as Head of the Department of Computer Science.",
+    "Engineering programmes describe what graduates should be able to do in competency standards, while course syllabi are written separately. My research asks how to link the two with evidence that lecturers have checked.",
+    "I build and evaluate a human-in-the-loop approach on real institutional curriculum data: semantic retrieval suggests the links, and lecturers confirm them."
   ]
 }

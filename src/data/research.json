@@ -1,0 +1,23 @@
+{
+  "title": "Beyond the Grade: Human-in-the-Loop Curriculum Alignment – Linking Course Learning Outcomes, Assessments, and Competency Standards",
+  "titleNote": "Working title, still being revised",
+  "summary": "Engineering programmes describe what graduates should be able to do in competency standards, such as the RNCP fiches and the CTI référentiel in France, or programme learning outcomes at CADT. Course syllabi are written separately. This research builds and evaluates a human-in-the-loop approach that turns real institutional curriculum data into validated links between course learning outcomes, assessments and competency standards. Semantic retrieval suggests the links and lecturers confirm them. The approach also keeps those links valid when the standards or the courses change. The validated links then serve curriculum alignment analysis and, later, student competency profiles.",
+  "pipeline": [
+    { "label": "Syllabus data" },
+    { "label": "Suggested links" },
+    { "label": "Lecturer validation", "human": true },
+    { "label": "Validated mappings" },
+    { "label": "Kept up to date as standards change" }
+  ],
+  "contributions": [
+    {
+      "title": "Drift between standard versions, and a method to keep mappings valid over time",
+      "core": true
+    },
+    {
+      "title": "A validated reference mapping (benchmark corpus) built from ENSIM curriculum data"
+    },
+    { "title": "A lecturer-in-the-loop validation design and tool" },
+    { "title": "Transfer of the approach to a second institution, CADT in Cambodia" }
+  ]
+}

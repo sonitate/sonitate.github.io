@@ -3,23 +3,25 @@ import { buildExport, toSql } from '../scripts/export-content.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 
+type Row = { collection: string; id: string; data: unknown; position: number };
+
 describe('content export', () => {
-  const rows = buildExport(root);
+  const rows: Row[] = buildExport(root);
 
   it('includes every collection', () => {
-    const names = new Set(rows.map((r: { collection: string }) => r.collection));
-    for (const c of ['publications', 'projects', 'timeline', 'skills', 'focus', 'site', 'about']) {
+    const names = new Set(rows.map((r) => r.collection));
+    for (const c of ['site', 'about', 'research', 'projects', 'publications', 'affiliations']) {
       expect(names.has(c)).toBe(true);
     }
   });
 
-  it('keeps Markdown bodies', () => {
-    const pub = rows.find((r: { collection: string }) => r.collection === 'publications');
-    expect(pub?.body.length).toBeGreaterThan(20);
+  it('keeps list order as position', () => {
+    const projects = rows.filter((r) => r.collection === 'projects');
+    expect(projects.map((r) => r.position)).toEqual(projects.map((_, i) => i));
   });
 
   it('generates SQL with escaped quotes and one insert per row', () => {
-    const sql = toSql([{ collection: 'x', id: "o'brien", data: { a: "it's" }, body: '' }]);
+    const sql = toSql([{ collection: 'x', id: "o'brien", data: { a: "it's" }, position: 0 }]);
     expect(sql).toContain("'o''brien'");
     expect(sql).toContain('CREATE TABLE IF NOT EXISTS content');
     expect(toSql(rows).match(/INSERT OR REPLACE/g)).toHaveLength(rows.length);

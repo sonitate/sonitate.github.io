@@ -1,57 +1,41 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { parse } from 'yaml';
-import {
-  projectSchema,
-  publicationSchema,
-  timelineSchema,
-  skillSchema,
-  siteSchema,
-  focusSchema,
-  aboutSchema,
-} from '../src/schemas';
+import { filesSource as src } from '../src/lib/content/files';
 
-const root = new URL('..', import.meta.url).pathname;
-const read = (p: string) => readFileSync(join(root, p), 'utf8');
-const frontmatter = (src: string) => parse(/^---\n([\s\S]*?)\n---/.exec(src)![1]);
-const mdFiles = (dir: string) =>
-  readdirSync(join(root, dir))
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => [f, read(`${dir}/${f}`)] as const);
+describe('content source (files)', () => {
+  it('loads and validates every collection', async () => {
+    const [site, about, research, projects, pubs, affil] = await Promise.all([
+      src.getSite(),
+      src.getAbout(),
+      src.getResearch(),
+      src.listProjects(),
+      src.listPublications(),
+      src.listAffiliations(),
+    ]);
+    expect(site.name).toBeTruthy();
+    expect(about.paragraphs.length).toBeGreaterThanOrEqual(1);
+    expect(research.pipeline.length).toBeGreaterThanOrEqual(2);
+    expect(projects.length).toBeGreaterThan(0);
+    expect(pubs.length).toBeGreaterThan(0);
+    expect(affil.length).toBeGreaterThan(0);
+  });
 
-describe('content validates against schemas', () => {
-  it.each(mdFiles('src/content/projects'))('project %s', (_f, src) => {
-    expect(() => projectSchema.parse(frontmatter(src))).not.toThrow();
+  it('lists publications newest year first, keeping written order within a year', async () => {
+    const pubs = await src.listPublications();
+    const years = pubs.map((p) => p.year);
+    expect(years).toEqual([...years].sort((a, b) => b - a));
+    const y2027 = pubs.filter((p) => p.year === 2027).map((p) => p.venue);
+    expect(y2027[0]).toBe('CSEDU 2027');
   });
-  it.each(mdFiles('src/content/publications'))('publication %s', (_f, src) => {
-    expect(() => publicationSchema.parse(frontmatter(src))).not.toThrow();
-  });
-  it('timeline', () => {
-    for (const e of JSON.parse(read('src/data/timeline.json')).items) timelineSchema.parse(e);
-  });
-  it('skills', () => {
-    for (const e of JSON.parse(read('src/data/skills.json')).items) skillSchema.parse(e);
-  });
-  it('focus', () => {
-    for (const e of JSON.parse(read('src/data/focus.json')).items) focusSchema.parse(e);
-  });
-  it('site + about', () => {
-    siteSchema.parse(JSON.parse(read('src/data/site.json')));
-    aboutSchema.parse(JSON.parse(read('src/data/about.json')));
-  });
-});
 
-describe('content integrity', () => {
-  it('has unique order values per collection', () => {
-    const orders = (items: { order: number }[]) => items.map((i) => i.order);
-    const t = orders(JSON.parse(read('src/data/timeline.json')).items);
-    const s = orders(JSON.parse(read('src/data/skills.json')).items);
-    const p = mdFiles('src/content/projects').map(([, src]) => frontmatter(src).order as number);
-    for (const list of [t, s, p]) expect(new Set(list).size).toBe(list.length);
+  it('has exactly one core contribution and one human step in the pipeline', async () => {
+    const r = await src.getResearch();
+    expect(r.contributions.filter((c) => c.core)).toHaveLength(1);
+    expect(r.pipeline.filter((s) => s.human)).toHaveLength(1);
   });
-  it('site links are absolute https URLs', () => {
-    const site = siteSchema.parse(JSON.parse(read('src/data/site.json')));
+
+  it('only uses https for profile links and local paths for the photo', async () => {
+    const site = await src.getSite();
     for (const l of site.links) expect(l.href).toMatch(/^https:\/\//);
+    if (site.photo) expect(site.photo.startsWith('/')).toBe(true);
   });
 });

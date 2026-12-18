@@ -1,42 +1,7 @@
 import { z } from 'astro/zod';
 
-/** Pure schemas, shared by the Astro content config and the unit tests. */
-export const projectSchema = z.object({
-  title: z.string(),
-  order: z.number().int(),
-  badge: z.string(),
-  summary: z.string(),
-  href: z.string().startsWith('/').optional(),
-  links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-});
-
-export const publicationSchema = z.object({
-  title: z.string(),
-  type: z.string(),
-  status: z.enum(['Accepted', 'Presented', 'Published', 'Under review', 'In preparation']),
-  venue: z.string(),
-  location: z.string().optional(),
-  year: z.number().int(),
-  keywords: z.array(z.string()).default([]),
-  method: z.array(z.object({ title: z.string(), description: z.string() })).default([]),
-  links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-});
-
-export const timelineSchema = z.object({
-  id: z.string(),
-  order: z.number().int(),
-  title: z.string(),
-  place: z.string(),
-  note: z.string(),
-});
-
-export const skillSchema = z.object({
-  id: z.string(),
-  order: z.number().int(),
-  title: z.string(),
-  icon: z.string(),
-  items: z.array(z.string()).min(1),
-});
+/** Pure schemas, shared by the content source and the tests. */
+const link = z.object({ label: z.string().min(1), href: z.string().min(1) });
 
 export const siteSchema = z.object({
   name: z.string().min(1),
@@ -44,20 +9,40 @@ export const siteSchema = z.object({
   tagline: z.string(),
   description: z.string().max(200),
   footer: z.string(),
+  email: z.union([z.literal(''), z.string().email()]).default(''),
+  photo: z.union([z.literal(''), z.string().startsWith('/')]).default(''),
   links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
 });
 
-export const aboutSchema = z.object({
-  question: z.string(),
-  paragraphs: z.array(z.string()).min(1),
+export const aboutSchema = z.object({ paragraphs: z.array(z.string()).min(1) });
+
+export const researchSchema = z.object({
+  title: z.string(),
+  titleNote: z.string().optional(),
+  summary: z.string(),
+  pipeline: z.array(z.object({ label: z.string(), human: z.boolean().default(false) })).min(2),
+  contributions: z.array(z.object({ title: z.string(), core: z.boolean().default(false) })).min(1),
 });
 
-export const focusSchema = z.object({
-  id: z.string(),
-  order: z.number().int(),
+export const projectSchema = z.object({
   title: z.string(),
-  accent: z.enum(['teal', 'steel', 'indigo', 'slate']),
-  description: z.string(),
-  skills: z.array(z.string()).min(1),
-  href: z.string().startsWith('/').optional(),
+  summary: z.string(),
+  status: z.string().optional(),
+  links: z.array(link).default([]),
 });
+
+export const publicationSchema = z.object({
+  title: z.string(),
+  type: z.string(),
+  venue: z.string(),
+  location: z.string().optional(),
+  year: z.number().int(),
+  status: z.enum(['Submitted', 'Accepted', 'Presented', 'Published', 'Under review', 'Upcoming']),
+  links: z.array(link).default([]),
+});
+
+export const affiliationSchema = z.object({ name: z.string(), detail: z.string().default('') });
+
+export const projectsFile = z.object({ items: z.array(projectSchema) });
+export const publicationsFile = z.object({ items: z.array(publicationSchema) });
+export const affiliationsFile = z.object({ items: z.array(affiliationSchema) });

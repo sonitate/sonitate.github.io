@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "title": "Curriculum Mapping tool",
+      "summary": "A web app where lecturers write or check their learning outcomes, map them to competency standards and link them to assessments. Used at ENSIM and CADT.",
+      "status": "Demo coming soon at mapping.sonitate.com",
+      "links": []
+    },
+    {
+      "title": "Benchmark of learning outcome–competency mappings",
+      "summary": "Mappings built from ENSIM's Semester 6 syllabi.",
+      "links": []
+    },
+    {
+      "title": "Comparison of competency standard versions",
+      "summary": "RNCP16964, CTI 2020, RNCP37394 and RNCP42418.",
+      "links": []
+    },
+    {
+      "title": "CADT Capstone supervision",
+      "summary": "Supervising the Capstone project that develops the validation tool.",
+      "links": []
+    }
+  ]
+}

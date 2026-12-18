@@ -14,25 +14,27 @@ Requires Node 20+ (`.nvmrc`).
 
 ## Adding or changing content
 
-All content lives in plain files; no component code needs touching.
+All content is in plain JSON files in `src/data/`; no component code needs touching.
 
-| What                          | Where                                                     |
-| ----------------------------- | --------------------------------------------------------- |
-| Name, tagline, footer, links  | `src/data/site.json`                                      |
-| About paragraphs              | `src/data/about.json`                                     |
-| Career timeline               | `src/data/timeline.json`                                  |
-| Skill groups                  | `src/data/skills.json`                                    |
-| Portfolio cards               | `src/content/projects/*.md`                               |
-| Publications / research pages | `src/content/publications/*.md` → `/research/<file-name>` |
-| Static files (posters, PDFs)  | `public/`                                                 |
+| What                                             | File                               |
+| ------------------------------------------------ | ---------------------------------- |
+| Name, role, tagline, email, photo, profile links | `src/data/site.json`               |
+| About text                                       | `src/data/about.json`              |
+| Thesis, pipeline steps, contributions            | `src/data/research.json`           |
+| Projects (demo and code links)                   | `src/data/projects.json`           |
+| Publications and presentations (grouped by year) | `src/data/publications.json`       |
+| Affiliations                                     | `src/data/affiliations.json`       |
+| Photo, PDFs, posters                             | `public/files/`, `public/posters/` |
 
-Add a new project or publication by copying a template from `docs/templates/` into `src/content/`. Fields are validated
-(`src/schemas.ts`), so a typo fails `npm run ci` instead of breaking the live site.
-Social/contact links go in `site.json` → `links` (empty by default, so nothing is shown).
+Email and profile links are empty by default, so nothing private is published. Fill `email`,
+`photo` and `links` in `site.json` (or in `/admin`) and the header links and the Contact section appear.
+To publish the demo, add `{ "label": "Live demo", "href": "https://mapping.sonitate.com" }` to the
+project's `links`. Fields are validated (`src/schemas.ts`), so a typo fails `npm run ci` instead of
+breaking the live site.
 
 ## Edit in the browser (no code)
 
-Open `https://sonitate.com/admin/` (or `/admin/` on the local dev server), choose **Sign in with token**, and paste a GitHub fine-grained personal access token limited to this repository with **Contents: read and write**. Add publications, projects with demo/code links, timeline steps, skills and profile links in forms. Saving commits to `main`; CI runs the checks and deploys only if they pass.
+Open `https://sonitate.com/admin/` (or `/admin/` on the local dev server), choose **Sign in with token**, and paste a GitHub fine-grained personal access token limited to this repository with **Contents: read and write**. Edit the thesis, projects with demo/code links, publications, affiliations and profile links in forms. Saving commits to `main`; CI runs the checks and deploys only if they pass.
 
 The token stays in your browser and is never stored in the repo. The editor script loads from unpkg.com on the `/admin/` page only.
 

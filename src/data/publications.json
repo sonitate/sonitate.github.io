@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "title": "Towards a Benchmark for Mapping Learning Outcomes to Competency Standards from Institutional Curriculum Data",
+      "type": "Conference paper",
+      "venue": "CSEDU 2027",
+      "year": 2027,
+      "status": "Submitted",
+      "links": []
+    },
+    {
+      "title": "LAK27 poster",
+      "type": "Poster",
+      "venue": "LAK27 Companion Proceedings",
+      "year": 2027,
+      "status": "Submitted",
+      "links": []
+    },
+    {
+      "title": "Next submission",
+      "type": "Planned",
+      "venue": "EDM / AIED 2027",
+      "year": 2027,
+      "status": "Upcoming",
+      "links": []
+    },
+    {
+      "title": "Beyond the Grade: A Data-Driven Framework Enhanced by AI for Analyzing Student Competency Profiles",
+      "type": "Doctoral Consortium companion paper and poster",
+      "venue": "LAK26 Doctoral Consortium",
+      "location": "Bergen, Norway",
+      "year": 2026,
+      "status": "Accepted",
+      "links": [{ "label": "Poster", "href": "/posters/lak26-dc-poster.html" }]
+    },
+    {
+      "title": "Beyond the Grade",
+      "type": "Poster",
+      "venue": "JDOC",
+      "year": 2026,
+      "status": "Accepted",
+      "links": []
+    },
+    {
+      "title": "Next submission",
+      "type": "Planned",
+      "venue": "LAK 2028",
+      "year": 2028,
+      "status": "Upcoming",
+      "links": []
+    }
+  ]
+}
