@@ -1,21 +1,21 @@
 /* Design tokens: ink on cool paper, teal for links and marks, coral only for status.
    Colours echo the LAK26 poster so the site and poster read as one body of work. */
 :root {
-  --paper: #f8f9fb;
-  --ink: #1a233a;
-  --ink-soft: #364055;
+  --paper: #f3f6fa;
+  --ink: #0e1a2b;
+  --ink-soft: #34445a;
+  --rule: #cdd6e2;
   --card: #ffffff;
-  --navy: #1a233a;
-  --gold: #8a6e20;
-  --accent-teal: #167a6a;
-  --accent-coral: #c94420;
-  --accent-gold: #b8912a;
-  --accent-navy: #3b4a73;
-  --rule: #d9dde6;
-  --teal: #167a6a;
-  --teal-wash: #e8f3f0;
-  --coral: #b93c19;
-  --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --navy: #0b1a2e;
+  --link: #1b6e8c;
+  --link-wash: #e6f0f6;
+  --status: #2f4fa0;
+  --accent-teal: #1b8a8f;
+  --accent-steel: #2f6690;
+  --accent-indigo: #4a4e9e;
+  --accent-slate: #5b7083;
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --display: 'Cormorant Variable', 'Source Serif 4 Variable', Georgia, serif;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --margin: 11rem;
   --gap: 2.5rem;
@@ -23,18 +23,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #11161f;
-    --ink: #e8ebf2;
-    --ink-soft: #c3c9d6;
-    --card: #182030;
-    --accent-teal: #5ec2ad;
-    --accent-coral: #f08a68;
-    --accent-gold: #e0b94f;
-    --accent-navy: #8ea2d6;
-    --rule: #2a3243;
-    --teal: #5ec2ad;
-    --teal-wash: #14262a;
-    --coral: #f08a68;
+    --paper: #0b1320;
+    --ink: #e6edf7;
+    --ink-soft: #b8c4d6;
+    --rule: #243247;
+    --card: #111c2e;
+    --link: #6cc3dc;
+    --link-wash: #12283a;
+    --status: #8fb4ff;
+    --accent-teal: #5fd0d0;
+    --accent-steel: #7fb0e0;
+    --accent-indigo: #a3a8f0;
+    --accent-slate: #a9bccf;
   }
 }
 *,
@@ -62,7 +62,7 @@ main {
   flex: 1;
 }
 a {
-  color: var(--teal);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -70,7 +70,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--link);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -130,7 +130,7 @@ a:hover {
 }
 .site-nav a[aria-current] {
   color: var(--ink);
-  border-bottom-color: var(--teal);
+  border-bottom-color: var(--link);
 }
 .site-footer {
   border-top: 1px solid var(--rule);
@@ -199,8 +199,8 @@ a:hover {
 
 /* Hero: a navy band carrying the research question */
 .hero {
-  background: var(--navy);
-  color: #f3f5fa;
+  background: linear-gradient(165deg, #0b1a2e 0%, #14305a 100%);
+  color: #f3f6fa;
   padding: 4.5rem 0 3.5rem;
   border-bottom: 4px solid var(--accent-teal);
 }
@@ -209,23 +209,25 @@ a:hover {
 }
 .hero h1 {
   font-weight: 400;
-  font-size: clamp(2.3rem, 5.8vw, 4rem);
-  line-height: 1.1;
-  letter-spacing: -0.018em;
-  max-width: 16em;
+  font-size: clamp(2.7rem, 6.6vw, 4.7rem);
+  font-family: var(--display);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  max-width: 15em;
   margin-bottom: 1.6rem;
   text-wrap: balance;
 }
 .hero .lede {
-  font-size: 1.35rem;
+  font-family: var(--display);
+  font-size: 1.7rem;
   font-style: italic;
-  color: #c8d0e2;
+  color: #c5d2e6;
   margin-bottom: 1.4rem;
 }
 .hero .who {
   font-family: var(--sans);
   font-size: 0.95rem;
-  color: #c8d0e2;
+  color: #c5d2e6;
 }
 .hero .who strong {
   display: block;
@@ -250,7 +252,7 @@ a:hover {
   max-width: 36rem;
 }
 .hero a {
-  color: #8fe0cf;
+  color: #8fd8ee;
 }
 .hero .links {
   display: flex;
@@ -262,13 +264,13 @@ a:hover {
 }
 .hero .links a {
   padding: 0.6rem 1.2rem;
-  border: 1.5px solid #8fe0cf;
+  border: 1.5px solid #8fd8ee;
   border-radius: 4px;
   text-decoration: none;
   font-weight: 600;
 }
 .hero .links a:first-child {
-  background: #8fe0cf;
+  background: #8fd8ee;
   color: var(--navy);
 }
 .hero .links a:hover {
@@ -298,14 +300,14 @@ a:hover {
 .focus-card.teal {
   --accent: var(--accent-teal);
 }
-.focus-card.coral {
-  --accent: var(--accent-coral);
+.focus-card.steel {
+  --accent: var(--accent-steel);
 }
-.focus-card.gold {
-  --accent: var(--accent-gold);
+.focus-card.indigo {
+  --accent: var(--accent-indigo);
 }
-.focus-card.navy {
-  --accent: var(--accent-navy);
+.focus-card.slate {
+  --accent: var(--accent-slate);
 }
 .focus-card h3 {
   font-size: 1.4rem;
@@ -337,7 +339,9 @@ a:hover {
 }
 .page-head h1 {
   font-weight: 400;
-  font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  font-family: var(--display);
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.012em;
   max-width: 24em;
@@ -374,7 +378,7 @@ a:hover {
 }
 .status {
   font-weight: 600;
-  color: var(--coral);
+  color: var(--status);
 }
 .pub h3 {
   font-size: 1.45rem;
@@ -387,7 +391,7 @@ a:hover {
   text-decoration: none;
 }
 .pub h3 a:hover {
-  color: var(--teal);
+  color: var(--link);
   text-decoration: underline;
 }
 .pub .venue {
@@ -418,10 +422,10 @@ a:hover {
   height: 9px;
   border-radius: 50%;
   background: var(--paper);
-  border: 2px solid var(--teal);
+  border: 2px solid var(--link);
 }
 .timeline li:last-child::before {
-  background: var(--teal);
+  background: var(--link);
 }
 .timeline strong {
   display: block;
@@ -457,8 +461,8 @@ a:hover {
   font-family: var(--sans);
   font-size: 0.8rem;
   padding: 0.15rem 0.6rem;
-  background: var(--teal-wash);
-  border: 1px solid var(--teal);
+  background: var(--link-wash);
+  border: 1px solid var(--link);
   color: var(--ink);
   border-radius: 3px;
 }
@@ -509,7 +513,7 @@ a:hover {
   font-family: var(--sans);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--link);
 }
 .method strong {
   display: block;
