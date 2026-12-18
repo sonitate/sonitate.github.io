@@ -1,38 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionLabel from '../../components/SectionLabel.astro';
+import Row from '../../components/Row.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import { newestFirst } from '../../lib/sort';
 
-const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const pubs = newestFirst(
+  (await getCollection('publications')).map((e) => ({ id: e.id, ...e.data })),
+);
 ---
 
 <BaseLayout
   title="Research"
   description="Research and publications in learning analytics and AI for education."
 >
-  <div class="page-hero">
-    <a href="/" class="back-link">← Back to Portfolio</a>
-    <p class="page-tag">PhD Research</p>
-    <h1 class="page-title">Research & Publications</h1>
+  <div class="wrap page-head">
+    <h1>Research</h1>
+    <p class="sub">
+      Learning analytics and AI for education, with a focus on student competency profiles.
+    </p>
   </div>
-  <hr class="divider" />
-  <section class="block" aria-labelledby="publications">
-    <SectionLabel id="publications">Publications</SectionLabel>
-    <ul class="pub-list">
-      {
-        pubs.map((p) => (
-          <li>
-            <a class="card" href={`/research/${p.id}`}>
-              <div class="card-num">
-                {p.data.type} · {p.data.status} · {p.data.year}
-              </div>
-              <h2 class="pub-title">{p.data.title}</h2>
-              <p class="pub-venue">{p.data.venue}</p>
-              <span class="badge filled">{p.data.status}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+
+  <Row label="Publications" id="publications">
+    {pubs.map((p) => <PublicationItem {...p} />)}
+  </Row>
 </BaseLayout>

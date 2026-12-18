@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Row from '../components/Row.astro';
+import { aboutContent, siteConfig } from '../lib/site';
+import { byOrder } from '../lib/sort';
+
+const timeline = byOrder((await getCollection('timeline')).map((e) => e.data));
+const skills = byOrder((await getCollection('skills')).map((e) => e.data));
+---
+
+<BaseLayout title="About" description={siteConfig.description}>
+  <div class="wrap page-head">
+    <h1>About</h1>
+  </div>
+
+  <Row label="Biography" id="bio">
+    <div class="prose">
+      {aboutContent.paragraphs.map((p) => <p set:html={p} />)}
+    </div>
+  </Row>
+
+  <Row label="Path" id="path">
+    <ol class="timeline">
+      {
+        timeline.map((t) => (
+          <li>
+            <strong>{t.title}</strong>
+            <span>
+              {t.place}, {t.note}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </Row>
+
+  <Row label="Skills" id="skills">
+    <dl class="facts">
+      {
+        skills.map((s) => (
+          <>
+            <dt>{s.title}</dt>
+            <dd>
+              <ul class="chips">
+                {s.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+  </Row>
+</BaseLayout>

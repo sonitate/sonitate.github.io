@@ -3,19 +3,20 @@ import { siteConfig } from '../lib/site';
 ---
 
 <footer class="site-footer">
-  <div class="footer-name">{siteConfig.name}</div>
-  <div class="footer-sub">{siteConfig.footer}</div>
-  {
-    siteConfig.links.length > 0 && (
-      <ul class="footer-links">
-        {siteConfig.links.map((l) => (
-          <li>
-            <a href={l.href} rel="me noopener">
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  <div class="wrap">
+    <span>{siteConfig.name} · {siteConfig.footer}</span>
+    {
+      siteConfig.links.length > 0 && (
+        <ul class="footer-links">
+          {siteConfig.links.map((l) => (
+            <li>
+              <a href={l.href} rel="me noopener">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </footer>

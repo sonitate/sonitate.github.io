@@ -1,0 +1,19 @@
+---
+// One row of the page grid: a label in the margin, content in the reading column.
+interface Props {
+  label: string;
+  id?: string;
+  wide?: boolean;
+}
+const { label, id, wide = false } = Astro.props;
+---
+
+<section class="wrap row" aria-labelledby={id}>
+  <div class="margin">
+    <h2 id={id}>{label}</h2>
+    <slot name="note" />
+  </div>
+  <div class:list={['body', { wide }]}>
+    <slot />
+  </div>
+</section>
