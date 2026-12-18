@@ -3,3 +3,4 @@ dist
 node_modules
 public/posters
 package-lock.json
+export

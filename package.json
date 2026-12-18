@@ -15,14 +15,16 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "verify:dist": "node scripts/verify-dist.mjs",
-    "ci": "npm run format:check && npm run check && npm test && npm run build && npm run verify:dist"
+    "ci": "npm run format:check && npm run check && npm test && npm run build && npm run verify:dist",
+    "export:content": "node scripts/export-content.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/cormorant": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
-    "astro": "^5.18.2"
+    "astro": "^5.18.2",
+    "marked": "^18.4.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

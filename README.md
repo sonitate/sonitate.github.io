@@ -36,6 +36,13 @@ Open `https://sonitate.com/admin/` (or `/admin/` on the local dev server), choos
 
 The token stays in your browser and is never stored in the repo. The editor script loads from unpkg.com on the `/admin/` page only.
 
+## Rule: content only through `src/lib/content`
+
+Pages and components must not read content files directly. They use `content` from
+`src/lib/content`, so the storage can move to a database (e.g. Cloudflare D1) by writing one new
+implementation. CI enforces this. `npm run export:content` produces a JSON and SQL export for the
+move. Details: `docs/decisions/0001-content-access-layer.md`.
+
 ## Workflow
 
 1. Branch from `main` (`content/…`, `feat/…`, `fix/…`).

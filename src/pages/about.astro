@@ -1,22 +1,24 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Row from '../components/Row.astro';
-import { aboutContent, siteConfig } from '../lib/site';
-import { byOrder } from '../lib/sort';
+import { content } from '../lib/content';
 
-const timeline = byOrder((await getCollection('timeline')).map((e) => e.data));
-const skills = byOrder((await getCollection('skills')).map((e) => e.data));
+const [site, about, timeline, skills] = await Promise.all([
+  content.getSite(),
+  content.getAbout(),
+  content.listTimeline(),
+  content.listSkills(),
+]);
 ---
 
-<BaseLayout title="About" description={siteConfig.description}>
+<BaseLayout title="About" description={site.description}>
   <div class="wrap page-head">
     <h1>About</h1>
   </div>
 
   <Row label="Biography" id="bio">
     <div class="prose">
-      {aboutContent.paragraphs.map((p) => <p set:html={p} />)}
+      {about.paragraphs.map((p) => <p set:html={p} />)}
     </div>
   </Row>
 

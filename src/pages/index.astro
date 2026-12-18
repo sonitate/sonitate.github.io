@@ -1,28 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Row from '../components/Row.astro';
 import PublicationItem from '../components/PublicationItem.astro';
-import { siteConfig, aboutContent } from '../lib/site';
-import { byOrder, newestFirst } from '../lib/sort';
+import { content } from '../lib/content';
 
-const timeline = byOrder((await getCollection('timeline')).map((e) => e.data));
-const focus = byOrder((await getCollection('focus')).map((e) => e.data));
-const pubs = newestFirst(
-  (await getCollection('publications')).map((e) => ({ id: e.id, ...e.data })),
-);
+const [site, about, timeline, focus, pubs] = await Promise.all([
+  content.getSite(),
+  content.getAbout(),
+  content.listTimeline(),
+  content.listFocus(),
+  content.listPublications(),
+]);
 ---
 
 <BaseLayout>
   <div class="hero">
     <div class="wrap row">
       <div class="margin who">
-        <strong>{siteConfig.name}</strong>
-        {siteConfig.role}
+        <strong>{site.name}</strong>
+        {site.role}
       </div>
       <div class="body wide">
-        <h1>{aboutContent.question}</h1>
-        <p class="lede">{siteConfig.tagline}</p>
+        <h1>{about.question}</h1>
+        <p class="lede">{site.tagline}</p>
         <p class="links">
           <a href="#focus">What I do</a>
           <a href="/research">Read the research</a>

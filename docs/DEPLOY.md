@@ -23,11 +23,16 @@ Nothing is deployed if a check fails.
 Repo → Settings → Pages: if Source is still set, switch it off so the old address stops serving the
 previous version. (Optional: keep the `sonitate.github.io` repo name; it no longer matters.)
 
-## Protect the editor (recommended)
+## Access rule for the editor (recommended)
 
-`/admin/` already needs your GitHub token to save anything. To hide it entirely, add a
-Cloudflare Access application for `sonitate.com/admin*` (Zero Trust → Access → Applications),
-allow only your email. Free for up to 50 users.
+`/admin/` already needs your GitHub token to save anything. To hide it entirely, add this rule
+(Zero Trust → Access → Applications → Add → Self-hosted):
+
+- Application domain: `sonitate.com`, path `admin*`
+- Policy: **Allow**, include **Emails** → your own email address only
+- Session duration: 24 hours
+
+Free for up to 50 users. Cloudflare then asks for an emailed one-time code before `/admin/` loads.
 
 ## Privacy settings worth turning on
 
