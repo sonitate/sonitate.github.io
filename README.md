@@ -30,6 +30,12 @@ Add a new project or publication by copying a template from `docs/templates/` in
 (`src/schemas.ts`), so a typo fails `npm run ci` instead of breaking the live site.
 Social/contact links go in `site.json` → `links` (empty by default, so nothing is shown).
 
+## Edit in the browser (no code)
+
+Open `https://sonitate.github.io/admin/` (or `/admin/` on the local dev server), choose **Sign in with token**, and paste a GitHub fine-grained personal access token limited to this repository with **Contents: read and write**. Add publications, projects with demo/code links, timeline steps, skills and profile links in forms. Saving commits to `main`; CI runs the checks and deploys only if they pass.
+
+The token stays in your browser and is never stored in the repo. The editor script loads from unpkg.com on the `/admin/` page only.
+
 ## Workflow
 
 1. Branch from `main` (`content/…`, `feat/…`, `fix/…`).

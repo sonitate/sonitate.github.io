@@ -28,13 +28,13 @@ describe('content validates against schemas', () => {
     expect(() => publicationSchema.parse(frontmatter(src))).not.toThrow();
   });
   it('timeline', () => {
-    for (const e of JSON.parse(read('src/data/timeline.json'))) timelineSchema.parse(e);
+    for (const e of JSON.parse(read('src/data/timeline.json')).items) timelineSchema.parse(e);
   });
   it('skills', () => {
-    for (const e of JSON.parse(read('src/data/skills.json'))) skillSchema.parse(e);
+    for (const e of JSON.parse(read('src/data/skills.json')).items) skillSchema.parse(e);
   });
   it('focus', () => {
-    for (const e of JSON.parse(read('src/data/focus.json'))) focusSchema.parse(e);
+    for (const e of JSON.parse(read('src/data/focus.json')).items) focusSchema.parse(e);
   });
   it('site + about', () => {
     siteSchema.parse(JSON.parse(read('src/data/site.json')));
@@ -45,8 +45,8 @@ describe('content validates against schemas', () => {
 describe('content integrity', () => {
   it('has unique order values per collection', () => {
     const orders = (items: { order: number }[]) => items.map((i) => i.order);
-    const t = orders(JSON.parse(read('src/data/timeline.json')));
-    const s = orders(JSON.parse(read('src/data/skills.json')));
+    const t = orders(JSON.parse(read('src/data/timeline.json')).items);
+    const s = orders(JSON.parse(read('src/data/skills.json')).items);
     const p = mdFiles('src/content/projects').map(([, src]) => frontmatter(src).order as number);
     for (const list of [t, s, p]) expect(new Set(list).size).toBe(list.length);
   });

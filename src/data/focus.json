@@ -1,43 +1,45 @@
-[
-  {
-    "id": "research",
-    "order": 1,
-    "title": "Research",
-    "accent": "teal",
-    "description": "Using AI and learning analytics to build interpretable student competency profiles that go beyond the grade, and asking how data science can make learning more equitable.",
-    "skills": [
-      "Machine Learning",
-      "Deep Learning",
-      "NLP",
-      "Data Analysis",
-      "Research Methods",
-      "EdTech AI"
-    ],
-    "href": "/research"
-  },
-  {
-    "id": "teaching",
-    "order": 2,
-    "title": "Teaching",
-    "accent": "steel",
-    "description": "Teaching programming languages, bridging theory and practice to give the next generation of Cambodian developers strong computational foundations.",
-    "skills": ["Teaching", "Mentoring", "Programming Languages Instruction"]
-  },
-  {
-    "id": "leadership",
-    "order": 3,
-    "title": "Leadership and curriculum",
-    "accent": "indigo",
-    "description": "Led the Computer Science department at CADT, overseeing faculty, curriculum development and strategic direction as Program Coordinator, then Head of Department.",
-    "skills": ["Curriculum Design", "Program Management"],
-    "href": "/experience"
-  },
-  {
-    "id": "software",
-    "order": 4,
-    "title": "Software and data",
-    "accent": "slate",
-    "description": "Started as a software developer and still builds the systems behind the research: data pipelines, models and analysis.",
-    "skills": ["Python", "SQL", "Data Science", "Software Dev"]
-  }
-]
+{
+  "items": [
+    {
+      "id": "research",
+      "order": 1,
+      "title": "Research",
+      "accent": "teal",
+      "description": "Using AI and learning analytics to build interpretable student competency profiles that go beyond the grade, and asking how data science can make learning more equitable.",
+      "skills": [
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "Data Analysis",
+        "Research Methods",
+        "EdTech AI"
+      ],
+      "href": "/research"
+    },
+    {
+      "id": "teaching",
+      "order": 2,
+      "title": "Teaching",
+      "accent": "steel",
+      "description": "Teaching programming languages, bridging theory and practice to give the next generation of Cambodian developers strong computational foundations.",
+      "skills": ["Teaching", "Mentoring", "Programming Languages Instruction"]
+    },
+    {
+      "id": "leadership",
+      "order": 3,
+      "title": "Leadership and curriculum",
+      "accent": "indigo",
+      "description": "Led the Computer Science department at CADT, overseeing faculty, curriculum development and strategic direction as Program Coordinator, then Head of Department.",
+      "skills": ["Curriculum Design", "Program Management"],
+      "href": "/experience"
+    },
+    {
+      "id": "software",
+      "order": 4,
+      "title": "Software and data",
+      "accent": "slate",
+      "description": "Started as a software developer and still builds the systems behind the research: data pipelines, models and analysis.",
+      "skills": ["Python", "SQL", "Data Science", "Software Dev"]
+    }
+  ]
+}
