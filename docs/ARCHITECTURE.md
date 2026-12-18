@@ -1,6 +1,6 @@
 # Architecture
 
-**Stack:** Astro 5 (static), TypeScript strict, Zod-validated content, Vitest, GitHub Actions → GitHub Pages.
+**Stack:** Astro 5 (static), TypeScript strict, Zod-validated content, Vitest, GitHub Actions → Cloudflare Pages (sonitate.com).
 
 ```
 src/

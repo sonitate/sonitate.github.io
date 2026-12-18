@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://sonitate.github.io/sitemap-index.xml
+Sitemap: https://sonitate.com/sitemap-index.xml

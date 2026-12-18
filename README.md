@@ -1,6 +1,6 @@
 # sonitate.github.io
 
-Personal academic portfolio, built with [Astro](https://astro.build) (static output) and deployed to GitHub Pages.
+Personal academic portfolio, built with [Astro](https://astro.build) (static output) and deployed to Cloudflare Pages at https://sonitate.com.
 
 ## Quick start
 
@@ -32,7 +32,7 @@ Social/contact links go in `site.json` → `links` (empty by default, so nothing
 
 ## Edit in the browser (no code)
 
-Open `https://sonitate.github.io/admin/` (or `/admin/` on the local dev server), choose **Sign in with token**, and paste a GitHub fine-grained personal access token limited to this repository with **Contents: read and write**. Add publications, projects with demo/code links, timeline steps, skills and profile links in forms. Saving commits to `main`; CI runs the checks and deploys only if they pass.
+Open `https://sonitate.com/admin/` (or `/admin/` on the local dev server), choose **Sign in with token**, and paste a GitHub fine-grained personal access token limited to this repository with **Contents: read and write**. Add publications, projects with demo/code links, timeline steps, skills and profile links in forms. Saving commits to `main`; CI runs the checks and deploys only if they pass.
 
 The token stays in your browser and is never stored in the repo. The editor script loads from unpkg.com on the `/admin/` page only.
 
@@ -41,13 +41,13 @@ The token stays in your browser and is never stored in the repo. The editor scri
 1. Branch from `main` (`content/…`, `feat/…`, `fix/…`).
 2. Make the change, run `npm run ci`.
 3. Open a pull request. CI runs the same checks.
-4. Merge to `main` → GitHub Actions builds and deploys automatically.
+4. Merge to `main` → GitHub Actions runs the checks and deploys to Cloudflare Pages.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`content:`, `feat:`, `fix:`, `docs:`, `chore:`).
 
-## One-time GitHub setting
+## Deployment
 
-Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+See `docs/DEPLOY.md` for the one-time Cloudflare setup (project, API token, domain, secrets).
 
 ## Privacy
 
