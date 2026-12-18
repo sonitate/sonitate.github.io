@@ -12,7 +12,7 @@ export const projectSchema = z.object({
 export const publicationSchema = z.object({
   title: z.string(),
   type: z.string(),
-  status: z.enum(['Accepted', 'Published', 'Under review', 'In preparation']),
+  status: z.enum(['Accepted', 'Presented', 'Published', 'Under review', 'In preparation']),
   venue: z.string(),
   location: z.string().optional(),
   year: z.number().int(),
