@@ -60,6 +60,10 @@ body {
 main {
   flex: 1;
 }
+img {
+  max-width: 100%;
+  height: auto;
+}
 a {
   color: var(--link);
   text-decoration-thickness: 1px;
@@ -157,7 +161,7 @@ a:hover {
   display: grid;
   grid-template-columns: var(--margin) minmax(0, 1fr);
   column-gap: var(--gap);
-  padding: 3.5rem 0 0;
+  padding-block: 3.5rem 0;
 }
 .row > .margin {
   font-family: var(--sans);
@@ -430,7 +434,7 @@ a:hover {
 
 /* Inner pages (404) */
 .page-head {
-  padding: 4rem 0 0.5rem;
+  padding-block: 4rem 0.5rem;
 }
 .page-head h1 {
   font-family: var(--display);
@@ -478,6 +482,9 @@ a:hover {
   .pipeline {
     flex-direction: column;
     gap: 1.1rem;
+  }
+  .pipeline li {
+    flex: none;
   }
   .pipeline li:not(:last-child)::after {
     right: auto;
