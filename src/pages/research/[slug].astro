@@ -1,0 +1,97 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import { siteConfig } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const pubs = await getCollection('publications');
+  return pubs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const place = [data.location, data.year].filter(Boolean).join(', ');
+---
+
+<BaseLayout title={data.title} description={`${data.type} — ${data.venue}`} type="article">
+  <div class="page-hero">
+    <a href="/research" class="back-link">← All research</a>
+    <p class="page-tag">PhD Research · {data.venue.split(' — ')[0]}</p>
+    <h1 class="page-title">{data.title}</h1>
+    <ul class="meta">
+      <li class="filled">{data.status}</li>
+      <li>{data.venue.split(' — ')[0]}</li>
+      {data.location && <li>{data.location}</li>}
+      <li>{data.year}</li>
+    </ul>
+  </div>
+  <hr class="divider" />
+
+  <section class="block" aria-labelledby="overview">
+    <SectionLabel id="overview">Overview</SectionLabel>
+    <div class="overview-grid">
+      <div class="prose">
+        <Content />
+        {
+          data.keywords.length > 0 && (
+            <ul class="tags spaced" aria-label="Keywords">
+              {data.keywords.map((k) => (
+                <li class="tag">{k}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <dl class="info-card">
+        <dt>Researcher</dt>
+        <dd>{siteConfig.name}</dd>
+        <dt>Venue</dt>
+        <dd>{data.venue}</dd>
+        <dt>Location</dt>
+        <dd>{place}</dd>
+        <dt>Status</dt>
+        <dd>{data.status}</dd>
+      </dl>
+    </div>
+  </section>
+
+  {
+    data.method.length > 0 && (
+      <>
+        <hr class="divider" />
+        <section class="block" aria-labelledby="methodology">
+          <SectionLabel id="methodology">Methodology</SectionLabel>
+          <ol class="card-grid" style="list-style:none">
+            {data.method.map((m, i) => (
+              <li class="card">
+                <div class="card-num">{String(i + 1).padStart(2, '0')}</div>
+                <h3 class="card-kicker">{m.title}</h3>
+                <p class="card-desc">{m.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </>
+    )
+  }
+
+  {
+    data.links.length > 0 && (
+      <>
+        <hr class="divider" />
+        <section class="block" aria-labelledby="materials">
+          <SectionLabel id="materials">Materials</SectionLabel>
+          <div class="pub-links">
+            {data.links.map((l) => (
+              <a class="badge" href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      </>
+    )
+  }
+</BaseLayout>

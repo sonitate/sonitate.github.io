@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import { siteConfig, aboutContent } from '../lib/site';
+import { byOrder } from '../lib/sort';
+
+const timeline = byOrder((await getCollection('timeline')).map((e) => e.data));
+const skills = byOrder((await getCollection('skills')).map((e) => e.data));
+const projects = byOrder((await getCollection('projects')).map((e) => ({ id: e.id, ...e.data })));
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-name">
+    <div>
+      <p class="hero-tag">{siteConfig.role}</p>
+      <h1 class="hero-name" id="hero-name">{siteConfig.name}</h1>
+      <p class="hero-tagline">{siteConfig.tagline}</p>
+      <a href="#about" class="button">Explore My Journey</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">↓ Scroll</div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="block reveal" aria-labelledby="about">
+    <SectionLabel id="about">About Me</SectionLabel>
+    <div class="about-grid">
+      <div class="prose">
+        {aboutContent.paragraphs.map((p) => <p set:html={p} />)}
+      </div>
+      <ol class="journey" aria-label="Career timeline">
+        {
+          timeline.map((t) => (
+            <li>
+              <span class="dot" aria-hidden="true" />
+              <span class="journey-text">
+                <strong>{t.title}</strong>
+                {t.place} — {t.note}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="block reveal" aria-labelledby="skills">
+    <SectionLabel id="skills">Skills</SectionLabel>
+    <div class="card-grid">
+      {
+        skills.map((s) => (
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              {s.icon}
+            </div>
+            <h3 class="card-kicker">{s.title}</h3>
+            <ul class="tags">
+              {s.items.map((i) => (
+                <li class="tag">{i}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="block reveal" aria-labelledby="work">
+    <SectionLabel id="work">Portfolio & Work</SectionLabel>
+    <div class="card-grid wide">
+      {
+        projects.map((p, i) => {
+          const Tag = p.href ? 'a' : 'article';
+          return (
+            <Tag class="card" href={p.href}>
+              <div class="card-num">{String(i + 1).padStart(2, '0')}</div>
+              <h3 class="card-title">{p.title}</h3>
+              <p class="card-desc">{p.summary}</p>
+              <span class="badge">{p.badge}</span>
+            </Tag>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>
