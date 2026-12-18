@@ -1,4 +1,4 @@
-/* Design tokens: ink on cool paper, teal for links and marks, coral only for status.
+/* Design tokens: ink on cool paper, blue and teal accents, one cool status colour. */
    Colours echo the LAK26 poster so the site and poster read as one body of work. */
 :root {
   --paper: #f3f6fa;
