@@ -7,9 +7,11 @@ import { siteConfig, aboutContent } from '../lib/site';
 import { byOrder, newestFirst } from '../lib/sort';
 
 const timeline = byOrder((await getCollection('timeline')).map((e) => e.data));
+const focus = byOrder((await getCollection('focus')).map((e) => e.data));
 const pubs = newestFirst(
   (await getCollection('publications')).map((e) => ({ id: e.id, ...e.data })),
 );
+const current = timeline[timeline.length - 1];
 ---
 
 <BaseLayout>
@@ -18,18 +20,45 @@ const pubs = newestFirst(
       <div class="margin who">
         <strong>{siteConfig.name}</strong>
         {siteConfig.role}
+        {
+          current && (
+            <p class="now">
+              Now
+              <b>{current.title}</b>
+              {current.place}
+            </p>
+          )
+        }
       </div>
       <div class="body wide">
         <h1>{aboutContent.question}</h1>
         <p class="lede">{siteConfig.tagline}</p>
         <div class="prose" set:html={`<p>${aboutContent.paragraphs[0]}</p>`} />
         <p class="links">
+          <a href="#focus">What I do</a>
           <a href="/research">Read the research</a>
-          <a href="/about">About me</a>
         </p>
       </div>
     </div>
   </div>
+
+  <Row label="What I do" id="focus" wide>
+    <ul class="focus-grid">
+      {
+        focus.map((f) => (
+          <li class={`focus-card ${f.accent}`}>
+            <h3>{f.href ? <a href={f.href}>{f.title}</a> : f.title}</h3>
+            <p>{f.description}</p>
+            <ul class="chips" aria-label={`${f.title} skills`}>
+              {f.skills.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Row>
 
   {
     pubs.length > 0 && (

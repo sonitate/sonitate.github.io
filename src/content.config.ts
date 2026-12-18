@@ -1,6 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
-import { projectSchema, publicationSchema, skillSchema, timelineSchema } from './schemas';
+import {
+  projectSchema,
+  publicationSchema,
+  skillSchema,
+  timelineSchema,
+  focusSchema,
+} from './schemas';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -19,4 +25,9 @@ const skills = defineCollection({
   schema: skillSchema,
 });
 
-export const collections = { projects, publications, timeline, skills };
+const focus = defineCollection({
+  loader: file('./src/data/focus.json'),
+  schema: focusSchema,
+});
+
+export const collections = { projects, publications, timeline, skills, focus };

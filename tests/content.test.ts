@@ -8,6 +8,7 @@ import {
   timelineSchema,
   skillSchema,
   siteSchema,
+  focusSchema,
   aboutSchema,
 } from '../src/schemas';
 
@@ -31,6 +32,9 @@ describe('content validates against schemas', () => {
   });
   it('skills', () => {
     for (const e of JSON.parse(read('src/data/skills.json'))) skillSchema.parse(e);
+  });
+  it('focus', () => {
+    for (const e of JSON.parse(read('src/data/focus.json'))) focusSchema.parse(e);
   });
   it('site + about', () => {
     siteSchema.parse(JSON.parse(read('src/data/site.json')));

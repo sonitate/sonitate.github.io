@@ -50,3 +50,13 @@ export const aboutSchema = z.object({
   question: z.string(),
   paragraphs: z.array(z.string()).min(1),
 });
+
+export const focusSchema = z.object({
+  id: z.string(),
+  order: z.number().int(),
+  title: z.string(),
+  accent: z.enum(['teal', 'coral', 'gold', 'navy']),
+  description: z.string(),
+  skills: z.array(z.string()).min(1),
+  href: z.string().startsWith('/').optional(),
+});
